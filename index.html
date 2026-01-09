@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AFSA Restaurant</title>
+
+    <!-- INTERNAL CSS -->
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #17a04e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            min-height: 70vh;
+        }
+
+        .sidebar {
+            width: 220px;
+            background-color: #191a18;
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 15px;
+        }
+
+        .sidebar button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: #444;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .sidebar button:hover {
+            background-color: #ce85ad;
+        }
+
+        .content {
+            flex: 1;
+            padding: 30px;
+            text-align: center;
+            background-color: #ffffff;
+        }
+
+        /* LOGO AREA */
+        #logoArea {
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #logoArea img {
+            width: 350px;
+        }
+
+        .food-box {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .food-box img {
+            width: 300px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #006400;
+        }
+
+        footer {
+            background-color: #222;
+            color: rgb(96, 82, 82);
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>AFSA Restaurant</h1>
+        <p>Pure Pakistani Taste</p>
+    </header>
+
+    <!-- MAIN AREA -->
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <h2>Menu</h2>
+            <button onclick="showFood('biryani')">Chicken Biryani</button>
+            <button onclick="showFood('karahi')">Chicken Karahi</button>
+            <button onclick="showFood('nihari')">Beef Nihari</button>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+
+            <!-- LOGO (SHOWS FIRST) -->
+            <div id="logoArea">
+                <img src="images/logo.png" alt="AFSA Restaurant Logo">
+            </div>
+
+            <!-- FOOD DETAILS -->
+            <div id="food" class="food-box">
+                <h2 id="foodName"></h2>
+                <img id="foodImage" src="" alt="Food Image">
+                <p class="price" id="foodPrice"></p>
+                <p id="foodDesc"></p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>📍 Pakistan | 📞 +92 300 1234567</p>
+    </footer>
+
+    <!-- INTERNAL JAVASCRIPT -->
+    <script>
+        function showFood(type) {
+
+            // Hide logo when food is selected
+            document.getElementById("logoArea").style.display = "none";
+
+            const foodBox = document.getElementById("food");
+            const name = document.getElementById("foodName");
+            const image = document.getElementById("foodImage");
+            const price = document.getElementById("foodPrice");
+            const desc = document.getElementById("foodDesc");
+
+            foodBox.style.display = "block";
+
+            if (type === "biryani") {
+                name.innerText = "Chicken Biryani";
+                image.src = "images/biryani.webp";
+                price.innerText = "Price: Rs. 350";
+                desc.innerText = "Spicy rice dish cooked with chicken and traditional Pakistani spices.";
+            }
+
+            if (type === "karahi") {
+                name.innerText = "Chicken Karahi";
+                image.src = "images/Chicken-Karahi-4.jpg";
+                price.innerText = "Price: Rs. 1200";
+                desc.innerText = "Famous Pakistani curry cooked in tomatoes, ginger, and garlic.";
+            }
+
+            if (type === "nihari") {
+                name.innerText = "Beef Nihari";
+                image.src = "images/nihari.png";
+                price.innerText = "Price: Rs. 600";
+                desc.innerText = "Slow-cooked beef stew enjoyed as a traditional breakfast.";
+            }
+        }
+    </script>
+
+</body>
+</html>
